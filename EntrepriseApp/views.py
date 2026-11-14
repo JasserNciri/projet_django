@@ -1,3 +1,4 @@
+from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import ProtectedError
 from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
 from django.urls import reverse_lazy
@@ -5,6 +6,25 @@ from .models import Entreprise
 from .forms import EntrepriseForm
 
 # Create your views here.
+def listEntreprises(request):
+    entreprises = Entreprise.objects.all()
+    return render(request, 'entreprise/list.html', {"liste": entreprises})
+
+def detailEntreprise(request, pk):
+    entreprise = get_object_or_404(Entreprise, pk=pk)
+    return render(request, 'entreprise/details.html', {"entreprise": entreprise})
+
+def deleteEntreprise(request, pk):
+    entreprise = get_object_or_404(Entreprise, pk=pk)
+    if request.method == "POST":
+        try:
+            entreprise.delete()
+            return redirect('entreprise:list')
+        except ProtectedError:
+            return render(request, 'entreprise/delete.html', {"entreprise": entreprise,
+                "erreur": "Suppression impossible : des offres sont liées à cet élément."})
+    return render(request, 'entreprise/delete.html', {"entreprise": entreprise})
+
 class Entreprise_list(ListView):
     model = Entreprise
     template_name = 'entreprise/list.html'
