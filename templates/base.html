@@ -32,6 +32,9 @@
         header nav a { padding: 6px 12px; border-radius: 4px; font-size: 14px; color: rgba(255, 255, 255, .8); }
         header nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
         header nav a.active { background: rgba(255, 255, 255, .18); color: #fff; font-weight: 500; }
+        header .logout-form { margin: 0; }
+        header .logout-form button { padding: 6px 12px; border: 0; border-radius: 4px; background: transparent; font: inherit; font-size: 14px; color: rgba(255, 255, 255, .8); cursor: pointer; }
+        header .logout-form button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
         @media (max-width: 640px) { header { padding: 12px 16px; } main { padding: 0 16px; } }
         main { max-width: 1000px; margin: 32px auto; padding: 0 24px; }
         h1 { font-size: 22px; font-weight: 600; margin: 0 0 24px; color: var(--primary); }
@@ -114,6 +117,14 @@
             <a href="{% url 'vehicule:vehicule_list' %}"{% if ns == 'vehicule' %} class="active"{% endif %}>Véhicules</a>
             <a href="{% url 'entreprise:entreprise_list' %}"{% if ns == 'entreprise' %} class="active"{% endif %}>Entreprises</a>
             {% endwith %}
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit">Déconnexion ({{ user.username }})</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">Connexion</a>
+            {% endif %}
         </nav>
     </header>
     <main>

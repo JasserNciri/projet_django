@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import listEntreprises, detailEntreprise, deleteEntreprise, Entreprise_list, Entreprise_detail, Entreprise_delete, EntrepriseCreateView, EntrepriseUpdateView
+from .views import inscriptionView, listEntreprises, detailEntreprise, deleteEntreprise, Entreprise_list, Entreprise_detail, Entreprise_delete, EntrepriseCreateView, EntrepriseUpdateView
 
 app_name = "entreprise"
 
@@ -13,4 +13,5 @@ urlpatterns = [
     path('entreprise_delete/<int:pk>/', Entreprise_delete.as_view(), name='entreprise_delete'),
     path('entreprise_create/', EntrepriseCreateView.as_view(), name='entreprise_create'),
     path('entreprise_update/<int:pk>/', EntrepriseUpdateView.as_view(), name='entreprise_update'),
+    path('inscription/', inscriptionView, name='inscription'),
 ]

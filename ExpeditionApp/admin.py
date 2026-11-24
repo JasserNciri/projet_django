@@ -3,7 +3,7 @@ from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from .models import Expedition
+from .models import Expedition, STATUT_CHOICES
 from OffreApp.models import Offre
 
 
@@ -37,7 +37,7 @@ class EnRetardAdmin(admin.SimpleListFilter):
 
 class StatutActionForm(ActionForm):
     nouveau_statut = forms.ChoiceField(
-        choices=[('', '---------')] + list(Expedition._meta.get_field('statut').choices),
+        choices=[('', '---------')] + STATUT_CHOICES,
         required=False,
         label='Nouveau statut',
     )
@@ -105,7 +105,7 @@ class ExpeditionAdmin(admin.ModelAdmin):
             except ValidationError as e:
                 expedition.statut = ancien_statut
                 self.message_user(request, f"{expedition.reference} : {e}", messages.ERROR)
-        libelle = dict(Expedition._meta.get_field('statut').choices)[nouveau_statut]
+        libelle = dict(STATUT_CHOICES)[nouveau_statut]
         self.message_user(
             request,
             f"{modifiees} expédition(s) passée(s) au statut « {libelle} ».",

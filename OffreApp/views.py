@@ -3,7 +3,6 @@ from django.db.models import ProtectedError
 from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
 from django.urls import reverse_lazy
 from .models import Offre
-from .forms import OffreForm
 
 # Create your views here.
 def listOffres(request):
@@ -51,11 +50,11 @@ class Offre_delete(DeleteView):
 class OffreCreateView(CreateView):
     model = Offre
     template_name = 'offre/form.html'
-    form_class = OffreForm
+    fields = ['prix', 'delai_jours', 'statut', 'expedition', 'transporteur', 'vehicule']
     success_url = reverse_lazy('offre:offre_list')
 
 class OffreUpdateView(UpdateView):
     model = Offre
     template_name = 'offre/form.html'
-    form_class = OffreForm
+    fields = ['prix', 'delai_jours', 'statut', 'expedition', 'transporteur', 'vehicule']
     success_url = reverse_lazy('offre:offre_list')

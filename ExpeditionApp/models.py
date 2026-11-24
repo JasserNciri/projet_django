@@ -5,6 +5,15 @@ from django.core.validators import MinValueValidator
 from decimal import Decimal
 
 
+STATUT_CHOICES = [
+    ('publiee', 'Publiée'),
+    ('attribuee', 'Attribuée'),
+    ('en_cours', 'En cours'),
+    ('livree', 'Livrée'),
+    ('annulee', 'Annulée'),
+]
+
+
 class Expedition(models.Model):
     reference = models.CharField(max_length=100, unique=True, blank=True)
     ville_depart = models.CharField(max_length=100)
@@ -15,13 +24,7 @@ class Expedition(models.Model):
     description = models.TextField()
     statut = models.CharField(
         max_length=20,
-        choices=[
-            ('publiee', 'Publiée'),
-            ('attribuee', 'Attribuée'),
-            ('en_cours', 'En cours'),
-            ('livree', 'Livrée'),
-            ('annulee', 'Annulée'),
-        ],
+        choices=STATUT_CHOICES,
         default='publiee'
     )
     created_at = models.DateTimeField(auto_now_add=True)

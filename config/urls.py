@@ -17,6 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import RedirectView
+from django.contrib.auth.views import LoginView as Loginview,LogoutView
+
+from EntrepriseApp.views import inscriptionView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,4 +28,7 @@ urlpatterns = [
     path('vehicules/', include('VehiculeApp.urls')),
     path('entreprises/', include('EntrepriseApp.urls')),
     path('', RedirectView.as_view(url='/expeditions/expedition_list/')),
+    path('login/',Loginview.as_view(template_name="login.html"), name="login"),
+    path('logout/',LogoutView.as_view(template_name="login"), name="logout"),
+    path ('inscription/',inscriptionView, name="inscription"),
 ]

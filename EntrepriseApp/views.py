@@ -3,7 +3,7 @@ from django.db.models import ProtectedError
 from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
 from django.urls import reverse_lazy
 from .models import Entreprise
-from .forms import EntrepriseForm
+from .forms import EntrepriseForm, InscriptionForm
 
 # Create your views here.
 def listEntreprises(request):
@@ -59,3 +59,13 @@ class EntrepriseUpdateView(UpdateView):
     template_name = 'entreprise/form.html'
     form_class = EntrepriseForm
     success_url = reverse_lazy('entreprise:entreprise_list')
+
+def inscriptionView(request):
+    if request.method == 'POST':
+        form = InscriptionForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')  # Redirige vers la page de connexion après l'inscription
+    else:
+        form = InscriptionForm()
+    return render(request, 'inscription.html', {'form': form})

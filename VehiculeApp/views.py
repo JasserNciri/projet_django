@@ -3,7 +3,6 @@ from django.db.models import ProtectedError
 from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
 from django.urls import reverse_lazy
 from .models import Vehicule
-from .forms import VehiculeForm
 
 # Create your views here.
 def listVehicules(request):
@@ -51,11 +50,11 @@ class Vehicule_delete(DeleteView):
 class VehiculeCreateView(CreateView):
     model = Vehicule
     template_name = 'vehicule/form.html'
-    form_class = VehiculeForm
+    fields = ['immatriculation', 'type_vehicule', 'capacite_kg', 'disponibilite', 'proprietaire']
     success_url = reverse_lazy('vehicule:vehicule_list')
 
 class VehiculeUpdateView(UpdateView):
     model = Vehicule
     template_name = 'vehicule/form.html'
-    form_class = VehiculeForm
+    fields = ['immatriculation', 'type_vehicule', 'capacite_kg', 'disponibilite', 'proprietaire']
     success_url = reverse_lazy('vehicule:vehicule_list')
