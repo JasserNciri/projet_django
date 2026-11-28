@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Mon profil{% endblock %}
+{% block content %}
+<h1>Mon profil</h1>
+{% for message in messages %}<div class="form-alert"><p>{{ message }}</p></div>{% endfor %}
+<div class="card">
+    <dl>
+        <dt>Identifiant</dt><dd>{{ user.user_id }}</dd>
+        <dt>Nom d'utilisateur</dt><dd>{{ user.username }}</dd>
+        <dt>Nom complet</dt><dd>{{ user.get_full_name|default:"—" }}</dd>
+        <dt>Email</dt><dd>{{ user.email }}</dd>
+        <dt>Téléphone</dt><dd>{{ user.telephone|default:"—" }}</dd>
+        <dt>Rôle</dt><dd><span class="badge">{{ user.get_role_display }}</span></dd>
+        <dt>Inscrit le</dt><dd>{{ user.created_at|date:'d/m/Y H:i' }}</dd>
+    </dl>
+    <div class="actions">
+        <a class="btn" href="{% url 'profil_update' %}">Modifier mon profil</a>
+        <a class="btn btn-outline-danger" href="{% url 'profil_delete' %}">Supprimer mon compte</a>
+    </div>
+</div>
+
+<h1 style="margin-top:32px">Mon entreprise</h1>
+<div class="card">
+    {% if entreprise %}
+    <dl>
+        <dt>Raison sociale</dt><dd>{{ entreprise.raison_sociale }}</dd>
+        <dt>Matricule fiscal</dt><dd>{{ entreprise.matricule_fiscale }}</dd>
+        <dt>Type</dt><dd><span class="badge">{{ entreprise.get_type_entreprise_display }}</span></dd>
+        <dt>Adresse</dt><dd>{{ entreprise.adresse }}</dd>
+    </dl>
+    <div class="actions">
+        <a class="btn" href="{% url 'entreprise:entreprise_detail' entreprise.pk %}">Voir</a>
+        <a class="btn" href="{% url 'entreprise:entreprise_update' entreprise.pk %}">Modifier</a>
+        <a class="btn btn-outline-danger" href="{% url 'entreprise:entreprise_delete' entreprise.pk %}">Supprimer</a>
+    </div>
+    {% else %}
+    <p class="muted">Vous n'avez pas encore d'entreprise.</p>
+    <div class="actions">
+        <a class="btn btn-primary" href="{% url 'entreprise:entreprise_create' %}">Créer mon entreprise</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

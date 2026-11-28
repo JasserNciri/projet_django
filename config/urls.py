@@ -19,7 +19,7 @@ from django.urls import path, include
 from django.views.generic import RedirectView
 from django.contrib.auth.views import LoginView as Loginview,LogoutView
 
-from EntrepriseApp.views import inscriptionView
+from EntrepriseApp.views import inscriptionView, profilView, profilUpdateView, profilDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -30,5 +30,8 @@ urlpatterns = [
     path('', RedirectView.as_view(url='/expeditions/expedition_list/')),
     path('login/',Loginview.as_view(template_name="login.html"), name="login"),
     path('logout/',LogoutView.as_view(template_name="login"), name="logout"),
+    path('profil/', profilView, name="profil"),
+    path('profil/modifier/', profilUpdateView, name="profil_update"),
+    path('profil/supprimer/', profilDeleteView, name="profil_delete"),
     path ('inscription/',inscriptionView, name="inscription"),
 ]

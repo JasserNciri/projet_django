@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Modifier mon profil{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Modifier mon profil</h1></div>
+<form method="post" class="card form-card" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+    <div class="form-alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+    {% endif %}
+    <div class="form-grid">
+        {% for field in form %}
+        <div class="form-field{% if field.errors %} has-error{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required">*</span>{% endif %}</label>
+            {{ field }}
+            {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+            {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    <div class="form-actions">
+        <a href="{% url 'profil' %}" class="btn">Annuler</a>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </div>
+</form>
+{% endblock %}

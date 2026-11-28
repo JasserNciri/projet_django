@@ -15,7 +15,9 @@
 </div>
 <div class="actions">
     <a class="btn" href="{% url 'entreprise:entreprise_list' %}">← Retour à la liste</a>
+    {% if entreprise.gerant == user %}
     <a class="btn" href="{% url 'entreprise:entreprise_update' entreprise.pk %}">Modifier</a>
     <a class="btn btn-outline-danger" href="{% url 'entreprise:entreprise_delete' entreprise.pk %}">Supprimer</a>
+    {% endif %}
 </div>
 {% endblock %}
