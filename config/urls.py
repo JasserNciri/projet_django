@@ -19,10 +19,23 @@ from django.urls import path, include
 from django.views.generic import RedirectView
 from django.contrib.auth.views import LoginView as Loginview,LogoutView
 
+from rest_framework.routers import DefaultRouter
+
 from EntrepriseApp.views import inscriptionView, profilView, profilUpdateView, profilDeleteView
+from ExpeditionApp.api_views import ExpeditionViewSet
+from VehiculeApp.api_views import VehiculeViewSet
+from OffreApp.api_views import OffreViewSet
+from EntrepriseApp.api_views import EntrepriseViewSet
+
+router = DefaultRouter()
+router.register('expeditions', ExpeditionViewSet)
+router.register('vehicules', VehiculeViewSet)
+router.register('offres', OffreViewSet)
+router.register('entreprises', EntrepriseViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include(router.urls)),
     path('expeditions/', include('ExpeditionApp.urls')),
     path('offres/', include('OffreApp.urls')),
     path('vehicules/', include('VehiculeApp.urls')),
